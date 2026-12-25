@@ -1,410 +1,884 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark scroll-smooth">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>Mulualem Darimo — Operations Specialist transitioning into Security GRC</title>
-<meta name="description" content="Operations specialist with a Computer Science and Economics &amp; Finance background, transitioning into Security GRC and risk analysis. Pursuing CompTIA Security+ and Microsoft SC-900."/>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
-<style>
-:root{
-  --bg:      #060d18;
-  --bg2:     #0b1628;
-  --bg3:     #0e1d32;
-  --gold:    #d4a843;
-  --gold2:   #f0c96a;
-  --gold3:   rgba(212,168,67,0.14);
-  --gold4:   rgba(212,168,67,0.06);
-  --blue:    #2a7fc1;
-  --blue2:   #4db8e8;
-  --blue3:   rgba(77,184,232,0.14);
-  --blue4:   rgba(77,184,232,0.06);
-  --text:    #f5f8ff;
-  --text2:   rgba(200,218,255,0.72);
-  --text3:   rgba(150,180,225,0.45);
-  --border:  rgba(212,168,67,0.18);
-  --border2: rgba(77,184,232,0.18);
-  --card:    rgba(11,22,40,0.92);
-  --r: 12px;
-}
-*{margin:0;padding:0;box-sizing:border-box;}
-html{scroll-behavior:smooth;}
-body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden;line-height:1.6;}
-::selection{background:rgba(212,168,67,.22);color:var(--gold2);}
-::-webkit-scrollbar{width:3px;}
-::-webkit-scrollbar-track{background:var(--bg);}
-::-webkit-scrollbar-thumb{background:linear-gradient(var(--gold),var(--blue));border-radius:2px;}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mulualem Darimo — IAM/PAM, GRC, DORA &amp; AI Security</title>
+  <meta name="description" content="Editorial portfolio of Mulualem Darimo — Founder &amp; Operations Leadership, Computer Science, and Economics &amp; Finance focused on IAM/PAM, GRC, DORA, and AI Security &amp; Governance." />
 
-nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:0 6%;height:64px;background:rgba(6,13,24,.97);backdrop-filter:blur(20px);border-bottom:.5px solid var(--border);}
-.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;background:linear-gradient(90deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-decoration:none;letter-spacing:-.3px;}
-.nav-links{display:flex;gap:1.6rem;list-style:none;}
-.nav-links a{color:var(--text2);text-decoration:none;font-size:.83rem;font-weight:500;transition:color .2s;position:relative;}
-.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;right:0;height:1px;background:var(--gold);transform:scaleX(0);transition:.2s;}
-.nav-links a:hover,.nav-links a.active{color:var(--gold2);}
-.nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1);}
-.nav-right{display:flex;gap:.6rem;align-items:center;}
-.ncv{display:flex;align-items:center;gap:.4rem;padding:.38rem 1rem;border:.5px solid var(--border);border-radius:7px;color:var(--gold2);font-size:.8rem;font-weight:500;text-decoration:none;background:var(--gold4);transition:all .2s;}
-.ncv:hover{background:var(--gold3);border-color:var(--gold);}
-.nhire{padding:.38rem 1.1rem;border-radius:7px;background:linear-gradient(135deg,var(--gold),#9a6e08);color:#fff;font-size:.8rem;font-weight:600;text-decoration:none;border:none;cursor:pointer;transition:opacity .2s;}
-.nhire:hover{opacity:.84;}
-.hmb{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px;}
-.hmb span{width:20px;height:1.5px;background:var(--gold2);border-radius:1px;}
-#mnav{display:none;position:fixed;top:64px;left:0;right:0;background:rgba(6,13,24,.98);backdrop-filter:blur(20px);z-index:199;border-bottom:.5px solid var(--border);padding:1rem 6%;}
-#mnav a{display:block;padding:.62rem 0;color:var(--text2);text-decoration:none;font-size:.92rem;border-bottom:.5px solid rgba(255,255,255,.05);}
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://mulualemdarimo.netlify.app/" />
+  <meta property="og:title" content="Mulualem Darimo — IAM/PAM, GRC, DORA &amp; AI Security" />
+  <meta property="og:description" content="Turning security &amp; regulatory risk into resilient, automated operations. Poland." />
+  <meta property="og:image" content="https://mulualemdarimo.netlify.app/profile.jpg" />
 
-#hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;padding:0 6%;}
-#hcv{position:absolute;inset:0;width:100%;height:100%;}
-.hi{position:relative;z-index:2;max-width:760px;padding-top:64px;}
-.abadge{display:inline-flex;align-items:center;gap:.5rem;border:.5px solid rgba(77,184,232,.35);border-radius:20px;padding:.28rem .88rem;font-size:.73rem;color:var(--blue2);margin-bottom:1.7rem;background:var(--blue4);letter-spacing:.7px;font-weight:500;text-decoration:none;transition:all .22s;}
-.abadge:hover{background:var(--blue3);border-color:var(--blue2);color:var(--text);}
-.adot{width:6px;height:6px;border-radius:50%;background:var(--blue2);animation:blink 1.6s infinite;flex-shrink:0;}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:.15}}
-h1.hn{font-family:'Syne',sans-serif;font-size:clamp(3rem,6.5vw,5rem);font-weight:800;line-height:1.0;letter-spacing:-2px;margin-bottom:.45rem;}
-h1.hn em{font-style:normal;background:linear-gradient(110deg,var(--gold) 0%,var(--gold2) 45%,var(--blue2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
-.hbar{width:52px;height:2.5px;background:linear-gradient(90deg,var(--gold),var(--gold2),var(--blue2));margin-bottom:1.1rem;border-radius:1px;}
-.hsub{font-size:clamp(1rem,2.2vw,1.25rem);color:var(--text2);font-weight:300;line-height:1.55;margin-bottom:.85rem;max-width:620px;}
-.hmeta{font-size:.8rem;color:var(--text3);display:flex;flex-wrap:wrap;gap:.35rem 1.3rem;margin-bottom:2rem;}
-.hmeta span{display:flex;align-items:center;gap:.32rem;}
-.hbtns{display:flex;flex-wrap:wrap;gap:.8rem;}
-.hbp{display:inline-flex;align-items:center;gap:.4rem;background:linear-gradient(135deg,var(--gold),#9a6e08 130%);color:#fff;padding:.72rem 1.6rem;border-radius:8px;text-decoration:none;font-weight:600;font-size:.87rem;box-shadow:0 4px 22px rgba(212,168,67,.28);transition:transform .2s,box-shadow .2s;}
-.hbp:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(212,168,67,.38);}
-.hbs{display:inline-flex;align-items:center;gap:.4rem;border:.5px solid var(--border2);color:var(--blue2);padding:.72rem 1.6rem;border-radius:8px;text-decoration:none;font-weight:500;font-size:.87rem;background:var(--blue4);transition:all .2s;}
-.hbs:hover{background:var(--blue3);border-color:var(--blue2);}
-.hbcv{display:inline-flex;align-items:center;gap:.4rem;border:.5px solid var(--border);color:var(--gold2);padding:.72rem 1.4rem;border-radius:8px;text-decoration:none;font-weight:500;font-size:.87rem;background:var(--gold4);transition:all .2s;}
-.hbcv:hover{background:var(--gold3);border-color:var(--gold);}
-.scrl{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.45rem;color:var(--text3);font-size:.68rem;letter-spacing:1.5px;z-index:2;animation:bob 2.8s ease-in-out infinite;}
-.sline{width:1px;height:28px;background:linear-gradient(to bottom,var(--gold),transparent);}
-@keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-7px)}}
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Mulualem Darimo — IAM/PAM, GRC, DORA &amp; AI Security" />
+  <meta name="twitter:description" content="Turning security &amp; regulatory risk into resilient, automated operations." />
+  <meta name="twitter:image" content="https://mulualemdarimo.netlify.app/profile.jpg" />
 
-section{padding:5.5rem 6%;position:relative;}
-.slbl{font-size:.7rem;letter-spacing:3px;color:var(--gold);font-weight:600;text-transform:uppercase;margin-bottom:.45rem;}
-.stit{font-family:'Syne',sans-serif;font-size:clamp(1.85rem,4vw,2.75rem);font-weight:700;letter-spacing:-.9px;line-height:1.1;margin-bottom:.75rem;}
-.stit span{background:linear-gradient(90deg,var(--gold),var(--gold2),var(--blue2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
-.sdiv{width:48px;height:2px;margin-bottom:2.8rem;background:linear-gradient(90deg,var(--gold),var(--blue2),transparent);border-radius:1px;}
-.sec-slash{position:absolute;top:0;right:12%;width:3px;height:100%;background:linear-gradient(to bottom,transparent,var(--gold3) 30%,var(--gold3) 70%,transparent);transform:skewX(-8deg);pointer-events:none;}
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
 
-#about{background:linear-gradient(165deg,var(--bg) 0%,var(--bg2) 100%);}
-.agrid{display:grid;grid-template-columns:1fr 1.45fr;gap:3.5rem;align-items:start;}
-.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-bottom:1.4rem;}
-.sc{background:var(--card);border:.5px solid var(--border);border-radius:var(--r);padding:1.1rem;text-align:center;transition:border-color .22s,transform .22s;position:relative;overflow:hidden;}
-.sc::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--blue2));transform:scaleX(0);transition:.3s;}
-.sc:hover{border-color:var(--gold);transform:translateY(-2px);}
-.sc:hover::after{transform:scaleX(1);}
-.sn{font-family:'Syne',sans-serif;font-size:1.95rem;font-weight:800;background:linear-gradient(90deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
-.sk{font-size:.7rem;color:var(--text3);margin-top:.2rem;letter-spacing:.3px;}
-.pills{display:flex;flex-wrap:wrap;gap:.4rem;}
-.pill{padding:.28rem .75rem;border-radius:20px;font-size:.73rem;font-weight:500;border:.5px solid;letter-spacing:.15px;}
-.pg{color:var(--gold2);border-color:rgba(212,168,67,.32);background:rgba(212,168,67,.07);}
-.pb{color:var(--blue2);border-color:rgba(77,184,232,.32);background:rgba(77,184,232,.07);}
-.at p{color:var(--text2);line-height:1.88;margin-bottom:1rem;font-size:.92rem;}
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Newsreader"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            canvas: { light: '#FAFAFA', dark: '#0A0A0A' },
+            surface: { light: '#FFFFFF', dark: '#141414' },
+            ink: { light: '#111111', dark: '#F5F5F5' },
+            muted: { light: '#525252', dark: '#A3A3A3' },
+            hairline: { light: '#E5E5E5', dark: '#262626' },
+          },
+        },
+      },
+    };
+  </script>
 
-#expertise{background:var(--bg2);}
-.egrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(258px,1fr));gap:1.05rem;}
-.ec{background:var(--card);border:.5px solid var(--border2);border-radius:var(--r);padding:1.6rem;transition:transform .25s,border-color .25s,box-shadow .25s;position:relative;overflow:hidden;cursor:default;}
-.ec::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold2),var(--blue2));transform:scaleX(0);transform-origin:left;transition:.3s;}
-.ec:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 10px 38px rgba(0,0,0,.45);}
-.ec:hover::before{transform:scaleX(1);}
-.ei{width:40px;height:40px;border-radius:9px;background:linear-gradient(135deg,var(--gold3),var(--blue3));border:.5px solid var(--border);display:flex;align-items:center;justify-content:center;margin-bottom:.9rem;font-size:1.1rem;}
-.ec h3{font-family:'Syne',sans-serif;font-size:.93rem;font-weight:700;margin-bottom:.4rem;}
-.ec p{font-size:.82rem;color:var(--text2);line-height:1.72;}
-
-#experience{background:linear-gradient(165deg,var(--bg2) 0%,var(--bg) 100%);}
-.tl{position:relative;padding-left:2rem;}
-.tl::before{content:'';position:absolute;left:0;top:8px;bottom:0;width:1px;background:linear-gradient(to bottom,var(--gold),var(--blue2) 60%,rgba(77,184,232,.08));}
-.ti{position:relative;margin-bottom:2.6rem;}
-.tdot{position:absolute;left:-2.47rem;top:.42rem;width:13px;height:13px;border-radius:50%;background:var(--bg);border:2px solid var(--gold);box-shadow:0 0 14px rgba(212,168,67,.45);}
-.trole{font-family:'Syne',sans-serif;font-size:1.06rem;font-weight:700;margin-bottom:.12rem;}
-.tco{font-size:.85rem;color:var(--gold2);font-weight:500;}
-.tmeta{font-size:.75rem;color:var(--text3);margin:.18rem 0 .75rem;display:flex;flex-wrap:wrap;gap:.25rem .9rem;}
-.tcard{background:var(--card);border:.5px solid var(--border);border-radius:var(--r);padding:1.15rem 1.35rem;}
-.tcard ul{list-style:none;display:flex;flex-direction:column;gap:.5rem;}
-.tcard li{font-size:.84rem;color:var(--text2);line-height:1.68;padding-left:1.15rem;position:relative;}
-.tcard li::before{content:'→';position:absolute;left:0;color:var(--gold);font-size:.72rem;top:.1em;}
-.ttgs{display:flex;flex-wrap:wrap;gap:.38rem;margin-top:.85rem;}
-
-#education{background:var(--bg2);}
-.edg{display:grid;grid-template-columns:repeat(auto-fit,minmax(295px,1fr));gap:1.05rem;}
-.edc{background:var(--card);border:.5px solid var(--border);border-radius:var(--r);padding:1.4rem;transition:border-color .22s,transform .22s;position:relative;overflow:hidden;}
-.edc::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--blue2));transform:scaleX(0);transform-origin:left;transition:.3s;}
-.edc:hover{border-color:var(--gold);transform:translateY(-3px);}
-.edc:hover::after{transform:scaleX(1);}
-.ebg{display:inline-block;padding:.2rem .65rem;border-radius:20px;font-size:.68rem;font-weight:600;letter-spacing:.5px;margin-bottom:.75rem;}
-.eba{background:var(--gold3);color:var(--gold2);border:.5px solid rgba(212,168,67,.3);}
-.ebb{background:var(--blue3);color:var(--blue2);border:.5px solid rgba(77,184,232,.3);}
-.edc h3{font-family:'Syne',sans-serif;font-size:.96rem;font-weight:700;margin-bottom:.18rem;}
-.esc{font-size:.83rem;color:var(--blue2);margin-bottom:.18rem;font-weight:500;}
-.epr{font-size:.74rem;color:var(--text3);}
-.edd{font-size:.81rem;color:var(--text2);line-height:1.7;margin-top:.65rem;}
-
-#certifications{background:linear-gradient(165deg,var(--bg2) 0%,var(--bg) 100%);}
-.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:.9rem;}
-.cc{background:var(--card);border:.5px solid var(--border2);border-radius:var(--r);padding:1.15rem;display:flex;flex-direction:column;gap:.45rem;transition:all .22s;position:relative;overflow:hidden;}
-.cc::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1.5px;background:linear-gradient(90deg,var(--blue),var(--blue2));transform:scaleX(0);transform-origin:left;transition:.3s;}
-.cc:hover{border-color:var(--blue2);transform:translateY(-3px);box-shadow:0 6px 24px rgba(77,184,232,.12);}
-.cc:hover::after{transform:scaleX(1);}
-.ci{font-size:.68rem;color:var(--blue2);font-weight:600;letter-spacing:.6px;text-transform:uppercase;}
-.cn{font-family:'Syne',sans-serif;font-size:.88rem;font-weight:700;line-height:1.38;}
-.cd{font-size:.72rem;color:var(--text3);}
-.cid{font-size:.67rem;color:var(--text3);font-family:monospace;}
-.cwip{border-color:rgba(212,168,67,.32) !important;background:linear-gradient(135deg,rgba(212,168,67,.06),var(--card)) !important;}
-.cwip:hover{border-color:var(--gold) !important;box-shadow:0 6px 24px rgba(212,168,67,.12) !important;}
-.cwip::after{background:linear-gradient(90deg,var(--gold),var(--gold2)) !important;}
-
-#contact{background:var(--bg);text-align:center;}
-.cwrap{max-width:620px;margin:0 auto;}
-.cwrap>p{color:var(--text2);line-height:1.85;margin-bottom:2rem;font-size:.92rem;}
-.ccards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.85rem;margin-bottom:2rem;}
-.colk{display:flex;flex-direction:column;align-items:center;gap:.45rem;padding:1.2rem;border-radius:var(--r);text-decoration:none;border:.5px solid;transition:all .22s;position:relative;overflow:hidden;}
-.colk::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--blue2));transform:scaleX(0);transform-origin:left;transition:.3s;}
-.colk:hover::after{transform:scaleX(1);}
-.col1{color:var(--blue2);border-color:var(--border2);background:var(--blue4);}
-.col1:hover{background:var(--blue3);transform:translateY(-2px);}
-.col2{color:var(--gold2);border-color:var(--border);background:var(--gold4);}
-.col2:hover{background:var(--gold3);transform:translateY(-2px);}
-.col3{color:#a8e8c0;border-color:rgba(168,232,192,.22);background:rgba(168,232,192,.05);}
-.col3:hover{background:rgba(168,232,192,.1);transform:translateY(-2px);}
-.colk svg{width:20px;height:20px;}
-.colk span{font-size:.8rem;font-weight:500;}
-.cloc{font-size:.78rem;color:var(--text3);display:flex;align-items:center;justify-content:center;gap:.38rem;}
-
-footer{background:var(--bg2);border-top:.5px solid var(--border);padding:1.4rem 6%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;}
-.ft{font-size:.74rem;color:var(--text3);}
-.ft span{color:var(--gold);}
-.ftop{font-size:.74rem;color:var(--text3);text-decoration:none;display:flex;align-items:center;gap:.3rem;transition:color .2s;}
-.ftop:hover{color:var(--gold2);}
-.banner-bar{height:3px;background:linear-gradient(90deg,var(--gold),var(--gold2),var(--blue),var(--blue2),var(--gold));background-size:200% 100%;animation:barscroll 4s linear infinite;}
-@keyframes barscroll{0%{background-position:0%}100%{background-position:200%}}
-
-.rv{opacity:0;transform:translateY(20px);transition:opacity .62s ease,transform .62s ease;}
-.rv.on{opacity:1;transform:none;}
-
-@media(max-width:780px){.nav-links,.ncv,.nhire{display:none;}.hmb{display:flex;}.agrid{grid-template-columns:1fr;}section{padding:4rem 5%;}}
-@media(max-width:480px){.hbtns{flex-direction:column;}.sgrid{grid-template-columns:1fr 1fr;}footer{flex-direction:column;text-align:center;}}
-</style>
+  <style>
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+    .nav-link.active {
+      color: #111111;
+      font-weight: 500;
+    }
+    .dark .nav-link.active {
+      color: #F5F5F5;
+    }
+    #caseModal {
+      transition: opacity 0.2s ease;
+    }
+    #caseModalPanel {
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+    }
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid #111111;
+      outline-offset: 2px;
+    }
+    .dark a:focus-visible,
+    .dark button:focus-visible {
+      outline-color: #F5F5F5;
+    }
+  </style>
 </head>
-<body>
 
-<div class="banner-bar"></div>
+<body class="bg-canvas-light text-ink-light dark:bg-canvas-dark dark:text-ink-dark font-sans antialiased selection:bg-neutral-900 selection:text-white dark:selection:bg-neutral-100 dark:selection:text-neutral-900 transition-colors duration-200">
 
-<nav>
-  <a href="#" class="logo">MD.</a>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#expertise">Strengths</a></li>
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="#education">Education</a></li>
-    <li><a href="#certifications">Certifications</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-  <div class="nav-right">
-    <a href="#contact" class="nhire">Get In Touch</a>
-  </div>
-  <button class="hmb" onclick="tmob()" aria-label="Menu"><span></span><span></span><span></span></button>
-</nav>
-<div id="mnav">
-  <a href="#about" onclick="tmob()">About</a>
-  <a href="#expertise" onclick="tmob()">Strengths</a>
-  <a href="#experience" onclick="tmob()">Experience</a>
-  <a href="#education" onclick="tmob()">Education</a>
-  <a href="#certifications" onclick="tmob()">Certifications</a>
-  <a href="#contact" onclick="tmob()">Contact</a>
-</div>
-
-<section id="hero">
-  <canvas id="hcv"></canvas>
-  <div class="hi">
-    <a href="https://github.com/Muller-bit" target="_blank" rel="noopener" class="abadge">
-      <span class="adot"></span>
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;opacity:.85"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-      github.com/Muller-bit
-    </a>
-    <h1 class="hn">Mulualem<br><em>Darimo</em></h1>
-    <div class="hbar"></div>
-    <p class="hsub">Operations specialist transitioning into Security GRC and risk analysis — combining four years of transaction-processing and incident-management experience with a Computer Science and Economics &amp; Finance background.</p>
-    <div class="hmeta">
-      <span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Poznań, Poland</span>
-      <span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>CompTIA Security+ &amp; SC-900 in progress</span>
-    </div>
-    <div class="hbtns">
-      <a href="#contact" class="hbp">Get In Touch</a>
-      <a href="#experience" class="hbs">View My Work →</a>
+  <div id="toast" role="status" aria-live="polite"
+       class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] pointer-events-none opacity-0 translate-y-2 transition-all duration-200">
+    <div class="px-4 py-2 rounded-full bg-ink-light text-white dark:bg-ink-dark dark:text-ink-light text-xs font-mono tracking-tight border border-hairline-dark dark:border-hairline-light flex items-center gap-2">
+      <svg class="w-3.5 h-3.5 text-emerald-400 dark:text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+      </svg>
+      <span id="toastText">Copied mulualemdarimo76@gmail.com</span>
     </div>
   </div>
-  <div class="scrl"><div class="sline"></div>SCROLL</div>
-</section>
 
-<section id="about">
-  <div class="sec-slash"></div>
-  <div class="rv"><p class="slbl">About</p><h2 class="stit">Operations Discipline, <span>Aimed at Security</span></h2><div class="sdiv"></div></div>
-  <div class="agrid">
-    <div class="rv">
-      <div class="sgrid">
-        <div class="sc"><div class="sn">4+</div><div class="sk">Years in Operations</div></div>
-        <div class="sc"><div class="sn">2</div><div class="sk">Certifications in Progress</div></div>
-        <div class="sc"><div class="sn">BSc</div><div class="sk">Computer Science</div></div>
-        <div class="sc"><div class="sn">MSc</div><div class="sk">Economics &amp; Finance · in progress</div></div>
+  <header class="sticky top-0 z-40 bg-canvas-light/85 dark:bg-canvas-dark/85 backdrop-blur-md border-b border-hairline-light dark:border-hairline-dark">
+    <nav class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4" aria-label="Primary Navigation">
+      <a href="#overview" class="flex items-center gap-2.5 shrink-0">
+        <span class="w-6 h-6 rounded-sm bg-ink-light text-white dark:bg-ink-dark dark:text-ink-light flex items-center justify-center font-mono text-[10px] font-medium tracking-tighter">
+          MD
+        </span>
+        <span class="text-sm font-medium tracking-tight text-ink-light dark:text-ink-dark">Mulualem Darimo</span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-6 text-[13px] text-muted-light dark:text-muted-dark">
+        <a href="#overview" class="nav-link active hover:text-ink-light dark:hover:text-ink-dark transition-colors">Overview</a>
+        <a href="#case-studies" class="nav-link hover:text-ink-light dark:hover:text-ink-dark transition-colors">Case Studies</a>
+        <a href="#lab" class="nav-link hover:text-ink-light dark:hover:text-ink-dark transition-colors">Open Source</a>
+        <a href="#experience" class="nav-link hover:text-ink-light dark:hover:text-ink-dark transition-colors">Experience</a>
+        <a href="#credentials" class="nav-link hover:text-ink-light dark:hover:text-ink-dark transition-colors">Credentials</a>
+        <a href="#contact" class="nav-link hover:text-ink-light dark:hover:text-ink-dark transition-colors">Contact</a>
       </div>
-      <div class="pills">
-        <span class="pill pg">Operations Management</span><span class="pill pb">Incident Handling</span>
-        <span class="pill pg">Root-Cause Analysis</span><span class="pill pb">Risk Awareness</span>
-        <span class="pill pg">Internal Controls</span><span class="pill pb">Process Documentation</span>
-        <span class="pill pg">Jira</span><span class="pill pb">Confluence</span>
-        <span class="pill pg">SQL</span><span class="pill pb">Excel (Advanced)</span>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="themeToggle" type="button" aria-label="Toggle dark mode"
+                class="w-8 h-8 rounded-md border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark text-muted-light dark:text-muted-dark hover:text-ink-light dark:hover:text-ink-dark hover:border-neutral-400 dark:hover:border-neutral-600 flex items-center justify-center transition-colors">
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+
+        <button type="button" data-copy-email
+                class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark hover:border-neutral-400 dark:hover:border-neutral-600 text-xs font-medium text-ink-light dark:text-ink-dark transition-colors">
+          <svg class="w-3.5 h-3.5 text-muted-light dark:text-muted-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+          Copy Email
+        </button>
+
+        <button id="mobileMenuBtn" type="button" aria-label="Open menu"
+                class="md:hidden w-8 h-8 rounded-md border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark text-ink-light dark:text-ink-dark flex items-center justify-center">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 7h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <div id="mobileMenu" class="hidden md:hidden border-t border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark px-4 py-3 space-y-1 text-sm">
+      <a href="#overview" class="block px-3 py-2 rounded-md text-muted-light dark:text-muted-dark hover:text-ink-light dark:hover:text-ink-dark hover:bg-neutral-100 dark:hover:bg-neutral-900">Overview</a>
+      <a href="#case-studies" class="block px-3 py-2 rounded-md text-muted-light dark:text-muted-dark hover:text-ink-light dark:hover:text-ink-dark hover:bg-neutral-100 dark:hover:bg-neutral-900">Case Studies</a>
+      <a href="#lab" class="block px-3 py-2 rounded-md text-muted-light dark:text-muted-dark hover:text-ink-light dark:hover:text-ink-dark hover:bg-neutral-100 dark:hover:bg-neutral-900">Open Source</a>
+      <a href="#experience" class="block px-3 py-2 rounded-md text-muted-light dark:text-muted-dark hover:text-ink-light dark:hover:text-ink-dark hover:bg-neutral-100 dark:hover:bg-neutral-900">Experience</a>
+      <a href="#credentials" class="block px-3 py-2 rounded-md text-muted-light dark:text-muted-dark hover:text-ink-light dark:hover:text-ink-dark hover:bg-neutral-100 dark:hover:bg-neutral-900">Credentials</a>
+      <a href="#contact" class="block px-3 py-2 rounded-md text-muted-light dark:text-muted-dark hover:text-ink-light dark:hover:text-ink-dark hover:bg-neutral-100 dark:hover:bg-neutral-900">Contact</a>
+      <button type="button" data-copy-email class="w-full text-left px-3 py-2 rounded-md font-medium text-ink-light dark:text-ink-dark hover:bg-neutral-100 dark:hover:bg-neutral-900">
+        Copy Email (mulualemdarimo76@gmail.com)
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section id="overview" class="border-b border-hairline-light dark:border-hairline-dark">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-20 pb-16 sm:pb-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-8">
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.35rem] font-normal tracking-[-0.02em] leading-[1.08] text-ink-light dark:text-ink-dark mb-6">
+              Turning security, AI &amp; regulatory risk into resilient, automated operations.
+            </h1>
+
+            <p class="text-base sm:text-lg text-muted-light dark:text-muted-dark leading-relaxed max-w-2xl mb-9">
+              Combining <span class="text-ink-light dark:text-ink-dark font-medium">Founder &amp; Operations Leadership</span> &middot; <span class="text-ink-light dark:text-ink-dark font-medium">Computer Science</span> &middot; <span class="text-ink-light dark:text-ink-dark font-medium">Economics &amp; Finance</span> to build practical controls across IAM/PAM, GRC, DORA, and <span class="text-ink-light dark:text-ink-dark font-medium">AI Security &amp; Governance</span> (EU AI Act, NIST AI RMF).
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <a href="#case-studies"
+                 class="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-ink-light text-white dark:bg-ink-dark dark:text-ink-light hover:opacity-90 text-sm font-medium transition-opacity">
+                Explore Case Studies
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M19 9l-7 7-7-7" />
+                </svg>
+              </a>
+
+              <button type="button" data-copy-email
+                      class="inline-flex items-center gap-2 px-5 py-2.5 rounded-md border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark hover:border-neutral-400 dark:hover:border-neutral-600 text-ink-light dark:text-ink-dark text-sm font-medium transition-colors">
+                <svg class="w-4 h-4 text-muted-light dark:text-muted-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                Copy Email
+              </button>
+
+              <div class="flex items-center gap-1.5 pl-1">
+                <a href="https://www.linkedin.com/in/mulualem-darimo-2025621ba/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
+                   class="w-10 h-10 rounded-md border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark text-muted-light dark:text-muted-dark hover:text-ink-light dark:hover:text-ink-dark hover:border-neutral-400 dark:hover:border-neutral-600 flex items-center justify-center transition-colors">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                  </svg>
+                </a>
+                <a href="https://github.com/Muller-bit" target="_blank" rel="noopener noreferrer" aria-label="GitHub"
+                   class="w-10 h-10 rounded-md border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark text-muted-light dark:text-muted-dark hover:text-ink-light dark:hover:text-ink-dark hover:border-neutral-400 dark:hover:border-neutral-600 flex items-center justify-center transition-colors">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 flex justify-start lg:justify-end">
+            <figure class="w-56 sm:w-64 lg:w-full max-w-[290px]">
+              <div class="relative aspect-[4/5] w-full rounded-lg overflow-hidden border border-hairline-light dark:border-hairline-dark bg-neutral-200 dark:bg-neutral-900 group">
+                <img src="profile.jpg"
+                     alt="Mulualem Darimo — IAM/PAM, GRC, DORA &amp; AI Security"
+                     class="w-full h-full object-cover object-top grayscale-[18%] group-hover:grayscale-0 transition-all duration-500 ease-out"
+                     onerror="this.style.display='none'; document.getElementById('avatarFallback').classList.remove('hidden'); document.getElementById('avatarFallback').classList.add('flex');" />
+                <div id="avatarFallback" class="hidden absolute inset-0 items-center justify-center bg-surface-light dark:bg-surface-dark text-ink-light dark:text-ink-dark">
+                  <span class="font-serif text-4xl tracking-tight text-muted-light dark:text-muted-dark">MD</span>
+                </div>
+              </div>
+              <figcaption class="mt-2.5 flex items-center justify-between font-mono text-[11px] text-muted-light dark:text-muted-dark">
+                <span>Mulualem Darimo</span>
+                <span>Poland</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="mt-16 pt-8 border-t border-hairline-light dark:border-hairline-dark grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-0 lg:divide-x divide-hairline-light dark:divide-hairline-dark">
+          <div class="lg:pr-6">
+            <p class="font-mono text-xs text-ink-light dark:text-ink-dark font-medium mb-1">4+ yrs</p>
+            <p class="text-xs text-muted-light dark:text-muted-dark leading-relaxed">Founder &amp; Operations Leadership</p>
+          </div>
+          <div class="lg:px-6">
+            <p class="font-mono text-xs text-ink-light dark:text-ink-dark font-medium mb-1">Focus</p>
+            <p class="text-xs text-muted-light dark:text-muted-dark leading-relaxed">IAM/PAM, GRC, DORA &amp; AI Governance</p>
+          </div>
+          <div class="lg:px-6">
+            <p class="font-mono text-xs text-ink-light dark:text-ink-dark font-medium mb-1">Tech Stack</p>
+            <p class="text-xs text-muted-light dark:text-muted-dark leading-relaxed">Python, SQL, Solidity &amp; AI Workflows</p>
+          </div>
+          <div class="lg:pl-6">
+            <p class="font-mono text-xs text-ink-light dark:text-ink-dark font-medium mb-1">Base</p>
+            <p class="text-xs text-muted-light dark:text-muted-dark leading-relaxed">Poland (Hybrid / Remote EU)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="border-b border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark reveal">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+        <div class="max-w-3xl">
+          <p class="font-mono text-[11px] uppercase tracking-widest text-muted-light dark:text-muted-dark mb-4">Core Thesis</p>
+          <blockquote class="font-serif italic text-2xl sm:text-[1.75rem] leading-[1.35] text-ink-light dark:text-ink-dark tracking-[-0.01em]">
+            &ldquo;How can organizations translate security, AI governance, and regulatory requirements into measurable, automated controls that reduce real risk and strengthen operational resilience?&rdquo;
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section id="case-studies" class="border-b border-hairline-light dark:border-hairline-dark reveal">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
+          <div>
+            <p class="font-mono text-[11px] uppercase tracking-widest text-muted-light dark:text-muted-dark mb-2">Proof of Work</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-normal tracking-tight text-ink-light dark:text-ink-dark">Selected Case Studies</h2>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5" role="tablist" aria-label="Filter case studies">
+            <button type="button" data-filter="all"
+                    class="filter-btn px-3 py-1.5 rounded-full text-xs font-medium border border-ink-light bg-ink-light text-white dark:border-ink-dark dark:bg-ink-dark dark:text-ink-light transition-colors">
+              All
+            </button>
+            <button type="button" data-filter="GRC & DORA"
+                    class="filter-btn px-3 py-1.5 rounded-full text-xs font-medium border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark text-muted-light dark:text-muted-dark hover:text-ink-light dark:hover:text-ink-dark transition-colors">
+              GRC &amp; DORA
+            </button>
+            <button type="button" data-filter="IAM / PAM"
+                    class="filter-btn px-3 py-1.5 rounded-full text-xs font-medium border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark text-muted-light dark:text-muted-dark hover:text-ink-light dark:hover:text-ink-dark transition-colors">
+              IAM / PAM
+            </button>
+            <button type="button" data-filter="AI Security & Governance"
+                    class="filter-btn px-3 py-1.5 rounded-full text-xs font-medium border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark text-muted-light dark:text-muted-dark hover:text-ink-light dark:hover:text-ink-dark transition-colors">
+              AI Security &amp; Governance
+            </button>
+          </div>
+        </div>
+
+        <div id="caseGrid" class="grid sm:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
+    <section class="border-b border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark reveal">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+        <div class="mb-10">
+          <p class="font-mono text-[11px] uppercase tracking-widest text-muted-light dark:text-muted-dark mb-2">Capabilities</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-normal tracking-tight text-ink-light dark:text-ink-dark">Focus Areas</h2>
+        </div>
+
+        <div class="grid sm:grid-cols-2 border border-hairline-light dark:border-hairline-dark rounded-lg overflow-hidden divide-y sm:divide-y-0 divide-hairline-light dark:divide-hairline-dark">
+          <div class="p-6 sm:p-8 sm:border-r sm:border-b border-hairline-light dark:border-hairline-dark bg-canvas-light/40 dark:bg-canvas-dark/30">
+            <h3 class="text-base font-semibold text-ink-light dark:text-ink-dark mb-2">IAM &amp; Privileged Access</h3>
+            <p class="text-sm text-muted-light dark:text-muted-dark leading-relaxed">
+              Least-privilege architecture, RBAC modeling, privileged access governance (PAM), segregation of duties (SoD), and periodic access review cadences.
+            </p>
+          </div>
+
+          <div class="p-6 sm:p-8 sm:border-b border-hairline-light dark:border-hairline-dark bg-canvas-light/40 dark:bg-canvas-dark/30">
+            <h3 class="text-base font-semibold text-ink-light dark:text-ink-dark mb-2">GRC &amp; Technology Risk</h3>
+            <p class="text-sm text-muted-light dark:text-muted-dark leading-relaxed">
+              Control mapping, risk assessments, audit readiness, and GDPR data governance aligned with ISO 27001 and NIST CSF frameworks.
+            </p>
+          </div>
+
+          <div class="p-6 sm:p-8 sm:border-r border-hairline-light dark:border-hairline-dark bg-canvas-light/40 dark:bg-canvas-dark/30">
+            <h3 class="text-base font-semibold text-ink-light dark:text-ink-dark mb-2">Digital Operational Resilience</h3>
+            <p class="text-sm text-muted-light dark:text-muted-dark leading-relaxed">
+              DORA ICT risk management, third-party vendor oversight, business continuity planning, and resilience controls for financial-services environments.
+            </p>
+          </div>
+
+          <div class="p-6 sm:p-8 bg-canvas-light/40 dark:bg-canvas-dark/30">
+            <h3 class="text-base font-semibold text-ink-light dark:text-ink-dark mb-2">AI Security &amp; Governance</h3>
+            <p class="text-sm text-muted-light dark:text-muted-dark leading-relaxed">
+              EU AI Act and NIST AI RMF alignment, model and agentic workflow risk assessments, data privacy controls, and human-in-the-loop oversight.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="lab" class="border-b border-hairline-light dark:border-hairline-dark reveal">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+        <div class="mb-10">
+          <p class="font-mono text-[11px] uppercase tracking-widest text-muted-light dark:text-muted-dark mb-2">Open Source &amp; Learning</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-normal tracking-tight text-ink-light dark:text-ink-dark">Open Source &amp; Continuous Learning</h2>
+        </div>
+
+        <div class="grid md:grid-cols-12 gap-6">
+          <div class="md:col-span-7 p-6 sm:p-8 rounded-lg border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 pb-4 border-b border-hairline-light dark:border-hairline-dark">
+                <div class="flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-ink-light dark:text-ink-dark" fill="currentColor" viewBox="0 0 24 24">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                  </svg>
+                  <span class="font-mono text-xs font-medium text-ink-light dark:text-ink-dark">@Muller-bit</span>
+                </div>
+                <span class="font-mono text-[11px] text-muted-light dark:text-muted-dark">Security Portfolio</span>
+              </div>
+
+              <div class="divide-y divide-hairline-light dark:divide-hairline-dark mt-2">
+                <a href="https://github.com/Muller-bit" target="_blank" rel="noopener noreferrer" class="group py-4 flex items-start justify-between gap-4 block">
+                  <div>
+                    <p class="font-mono text-xs font-medium text-ink-light dark:text-ink-dark group-hover:underline underline-offset-4">incident-response-journals</p>
+                    <p class="text-xs text-muted-light dark:text-muted-dark mt-1 leading-relaxed">Structured IR playbooks, post-incident lessons, and SOC triage notes aligned with NIST CSF.</p>
+                    <div class="flex flex-wrap gap-1.5 mt-2">
+                      <span class="font-mono text-[10px] px-1.5 py-0.5 rounded border border-hairline-light dark:border-hairline-dark text-muted-light dark:text-muted-dark">IR</span>
+                      <span class="font-mono text-[10px] px-1.5 py-0.5 rounded border border-hairline-light dark:border-hairline-dark text-muted-light dark:text-muted-dark">NIST CSF</span>
+                    </div>
+                  </div>
+                  <span class="font-mono text-xs text-muted-light dark:text-muted-dark group-hover:text-ink-light dark:group-hover:text-ink-dark transition-colors shrink-0">&rarr;</span>
+                </a>
+
+                <a href="https://github.com/Muller-bit" target="_blank" rel="noopener noreferrer" class="group py-4 flex items-start justify-between gap-4 block">
+                  <div>
+                    <p class="font-mono text-xs font-medium text-ink-light dark:text-ink-dark group-hover:underline underline-offset-4">network-security-labs</p>
+                    <p class="text-xs text-muted-light dark:text-muted-dark mt-1 leading-relaxed">Packet analysis, firewall rulesets, and hardening exercises built with Linux and Wireshark.</p>
+                    <div class="flex flex-wrap gap-1.5 mt-2">
+                      <span class="font-mono text-[10px] px-1.5 py-0.5 rounded border border-hairline-light dark:border-hairline-dark text-muted-light dark:text-muted-dark">Linux</span>
+                      <span class="font-mono text-[10px] px-1.5 py-0.5 rounded border border-hairline-light dark:border-hairline-dark text-muted-light dark:text-muted-dark">Wireshark</span>
+                    </div>
+                  </div>
+                  <span class="font-mono text-xs text-muted-light dark:text-muted-dark group-hover:text-ink-light dark:group-hover:text-ink-dark transition-colors shrink-0">&rarr;</span>
+                </a>
+
+                <a href="https://github.com/Muller-bit" target="_blank" rel="noopener noreferrer" class="group py-4 flex items-start justify-between gap-4 block">
+                  <div>
+                    <p class="font-mono text-xs font-medium text-ink-light dark:text-ink-dark group-hover:underline underline-offset-4">grc-automation-scripts</p>
+                    <p class="text-xs text-muted-light dark:text-muted-dark mt-1 leading-relaxed">Python &amp; SQL utilities for control evidence checks, GDPR redaction, and AI governance reporting.</p>
+                    <div class="flex flex-wrap gap-1.5 mt-2">
+                      <span class="font-mono text-[10px] px-1.5 py-0.5 rounded border border-hairline-light dark:border-hairline-dark text-muted-light dark:text-muted-dark">Python</span>
+                      <span class="font-mono text-[10px] px-1.5 py-0.5 rounded border border-hairline-light dark:border-hairline-dark text-muted-light dark:text-muted-dark">SQL</span>
+                      <span class="font-mono text-[10px] px-1.5 py-0.5 rounded border border-hairline-light dark:border-hairline-dark text-muted-light dark:text-muted-dark">AI Governance</span>
+                    </div>
+                  </div>
+                  <span class="font-mono text-xs text-muted-light dark:text-muted-dark group-hover:text-ink-light dark:group-hover:text-ink-dark transition-colors shrink-0">&rarr;</span>
+                </a>
+              </div>
+            </div>
+
+            <a href="https://github.com/Muller-bit" target="_blank" rel="noopener noreferrer"
+               class="mt-6 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark hover:border-neutral-400 dark:hover:border-neutral-600 text-xs font-medium text-ink-light dark:text-ink-dark transition-colors">
+              View GitHub Profile &rarr;
+            </a>
+          </div>
+
+          <div class="md:col-span-5 p-6 sm:p-8 rounded-lg border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark">
+            <div class="pb-4 border-b border-hairline-light dark:border-hairline-dark">
+              <span class="font-mono text-xs font-medium text-ink-light dark:text-ink-dark">Continuous Learning Roadmap</span>
+            </div>
+
+            <ul class="divide-y divide-hairline-light dark:divide-hairline-dark text-xs mt-2">
+              <li class="py-3.5 flex items-start justify-between gap-3">
+                <div>
+                  <p class="font-medium text-ink-light dark:text-ink-dark">CompTIA Security+</p>
+                  <p class="text-muted-light dark:text-muted-dark mt-0.5">4 Months Training Completed</p>
+                </div>
+                <span class="font-mono text-[11px] text-muted-light dark:text-muted-dark shrink-0">Exam Prep</span>
+              </li>
+
+              <li class="py-3.5 flex items-start justify-between gap-3">
+                <div>
+                  <p class="font-medium text-ink-light dark:text-ink-dark">Google Cybersecurity Certificate</p>
+                  <p class="text-muted-light dark:text-muted-dark mt-0.5">Coursera</p>
+                </div>
+                <span class="font-mono text-[11px] text-muted-light dark:text-muted-dark shrink-0">Completed</span>
+              </li>
+
+              <li class="py-3.5 flex items-start justify-between gap-3">
+                <div>
+                  <p class="font-medium text-ink-light dark:text-ink-dark">Cisco Cybersecurity &amp; HarvardX CS50</p>
+                  <p class="text-muted-light dark:text-muted-dark mt-0.5">Foundations &amp; Computer Science</p>
+                </div>
+                <span class="font-mono text-[11px] text-muted-light dark:text-muted-dark shrink-0">Completed</span>
+              </li>
+
+              <li class="py-3.5 flex items-start justify-between gap-3">
+                <div>
+                  <p class="font-medium text-ink-light dark:text-ink-dark">Cyfrin Updraft</p>
+                  <p class="text-muted-light dark:text-muted-dark mt-0.5">Solidity &amp; Foundry Security</p>
+                </div>
+                <span class="font-mono text-[11px] text-muted-light dark:text-muted-dark shrink-0">2025–2026</span>
+              </li>
+
+              <li class="py-3.5 flex items-start justify-between gap-3">
+                <div>
+                  <p class="font-medium text-ink-light dark:text-ink-dark">AI Security &amp; Governance</p>
+                  <p class="text-muted-light dark:text-muted-dark mt-0.5">EU AI Act / NIST AI RMF</p>
+                </div>
+                <span class="font-mono text-[11px] text-muted-light dark:text-muted-dark shrink-0">Ongoing</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="border-b border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark reveal">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+        <div class="mb-12">
+          <p class="font-mono text-[11px] uppercase tracking-widest text-muted-light dark:text-muted-dark mb-2">Career Track</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-normal tracking-tight text-ink-light dark:text-ink-dark">Experience</h2>
+        </div>
+
+        <div class="border-t border-hairline-light dark:border-hairline-dark divide-y divide-hairline-light dark:divide-hairline-dark">
+          <article class="py-8 grid md:grid-cols-12 gap-4 md:gap-8">
+            <div class="md:col-span-4">
+              <p class="font-mono text-xs text-muted-light dark:text-muted-dark mb-1">Dec 2024 – Present</p>
+              <p class="text-sm text-muted-light dark:text-muted-dark">Freelance</p>
+            </div>
+            <div class="md:col-span-8">
+              <h3 class="text-base sm:text-lg font-medium text-ink-light dark:text-ink-dark mb-2">
+                Independent Security Researcher &amp; Digital Asset Analyst
+              </h3>
+              <ul class="space-y-2 text-sm text-muted-light dark:text-muted-dark leading-relaxed list-disc list-inside marker:text-neutral-400 dark:marker:text-neutral-600">
+                <li>Evaluated on-chain operational risk, smart contract logic (Solidity / Foundry), and security posture across decentralized protocols and digital assets.</li>
+                <li>Designing practical GRC controls, AI security and governance guardrails, and automated compliance workflows for regulated operations.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="py-8 grid md:grid-cols-12 gap-4 md:gap-8">
+            <div class="md:col-span-4">
+              <p class="font-mono text-xs text-muted-light dark:text-muted-dark mb-1">May 2024 – Aug 2026</p>
+              <p class="text-sm text-muted-light dark:text-muted-dark">Regulated Cross-Border Operations, Poland</p>
+            </div>
+            <div class="md:col-span-8">
+              <h3 class="text-base sm:text-lg font-medium text-ink-light dark:text-ink-dark mb-2">
+                Founder &amp; Operations Leadership (Risk &amp; Compliance)
+              </h3>
+              <p class="text-sm text-muted-light dark:text-muted-dark leading-relaxed mb-3">
+                Led end-to-end operations, regulatory compliance, and risk management for an international recruitment operation connecting talent from the Philippines, Vietnam, India, and Africa with European employers.
+              </p>
+              <ul class="space-y-2 text-sm text-muted-light dark:text-muted-dark leading-relaxed list-disc list-inside marker:text-neutral-400 dark:marker:text-neutral-600">
+                <li>Built GDPR-aligned candidate data governance, internal controls, and audit-ready immigration documentation workflows across EU and non-EU jurisdictions.</li>
+                <li>Standardized multi-stage vetting, onboarding, and financial reconciliation pipelines—reducing manual overhead and operational risk exposure.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="py-8 grid md:grid-cols-12 gap-4 md:gap-8">
+            <div class="md:col-span-4">
+              <p class="font-mono text-xs text-muted-light dark:text-muted-dark mb-1">Mar 2022 – Apr 2024</p>
+              <p class="text-sm text-muted-light dark:text-muted-dark">Regulated Cross-Border Operations, Poland</p>
+            </div>
+            <div class="md:col-span-8">
+              <h3 class="text-base sm:text-lg font-medium text-ink-light dark:text-ink-dark mb-2">
+                Operations Manager
+              </h3>
+              <ul class="space-y-2 text-sm text-muted-light dark:text-muted-dark leading-relaxed list-disc list-inside marker:text-neutral-400 dark:marker:text-neutral-600">
+                <li>Established standardized international sourcing, vendor management, and client onboarding workflows for European workforce partnerships.</li>
+                <li>Implemented corrective process controls and accountability trails modeled on Governance, Risk &amp; Compliance (GRC) frameworks.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="credentials" class="border-b border-hairline-light dark:border-hairline-dark reveal">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+        <div class="mb-10">
+          <p class="font-mono text-[11px] uppercase tracking-widest text-muted-light dark:text-muted-dark mb-2">Background</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-normal tracking-tight text-ink-light dark:text-ink-dark">Education &amp; Credentials</h2>
+        </div>
+
+        <div class="border-t border-hairline-light dark:border-hairline-dark divide-y divide-hairline-light dark:divide-hairline-dark text-sm">
+          <div class="py-5 flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+            <div class="max-w-2xl">
+              <p class="font-medium text-ink-light dark:text-ink-dark">M.Sc. Candidate, Agri-food Economics &amp; Trade</p>
+              <p class="text-muted-light dark:text-muted-dark">Uniwersytet Przyrodniczy w Poznaniu</p>
+              <p class="text-xs text-muted-light dark:text-muted-dark mt-2 leading-relaxed">
+                <span class="font-mono text-ink-light dark:text-ink-dark">Thesis (In Progress):</span> Determinant factors driving the decline of small farms in the EU &mdash; designing an analytical algorithm to track and monitor farm-decline dynamics.
+              </p>
+            </div>
+            <span class="font-mono text-xs text-muted-light dark:text-muted-dark shrink-0">In Progress</span>
+          </div>
+
+          <div class="py-5 flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+            <div class="max-w-2xl">
+              <p class="font-medium text-ink-light dark:text-ink-dark">B.Sc., Computer Science</p>
+              <p class="text-muted-light dark:text-muted-dark">Uniwersytet WSB Merito, Poland</p>
+              <p class="text-xs text-muted-light dark:text-muted-dark mt-2 leading-relaxed">
+                <span class="font-mono text-ink-light dark:text-ink-dark">Thesis Project:</span> Bookworm &mdash; a web application designed for book readers, built with a Netflix-style browsing and discovery experience tailored for books.
+              </p>
+            </div>
+            <span class="font-mono text-xs text-muted-light dark:text-muted-dark shrink-0">2022</span>
+          </div>
+
+          <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+            <div>
+              <p class="font-medium text-ink-light dark:text-ink-dark">B.Sc., Computer Science</p>
+              <p class="text-muted-light dark:text-muted-dark">Uniwersytet WSB Merito, Poland</p>
+            </div>
+            <span class="font-mono text-xs text-muted-light dark:text-muted-dark">2022</span>
+          </div>
+
+          <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+            <div>
+              <p class="font-medium text-ink-light dark:text-ink-dark">Google Cybersecurity Certificate</p>
+              <p class="text-muted-light dark:text-muted-dark">Coursera</p>
+            </div>
+            <span class="font-mono text-xs text-muted-light dark:text-muted-dark">Certificate</span>
+          </div>
+
+          <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+            <div>
+              <p class="font-medium text-ink-light dark:text-ink-dark">CompTIA Security+ Training</p>
+              <p class="text-muted-light dark:text-muted-dark">4 months completed</p>
+            </div>
+            <span class="font-mono text-xs text-muted-light dark:text-muted-dark">Training</span>
+          </div>
+
+          <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+            <div>
+              <p class="font-medium text-ink-light dark:text-ink-dark">Smart Contract Engineer &amp; Security Researcher</p>
+              <p class="text-muted-light dark:text-muted-dark">Cyfrin Updraft (Solidity / Foundry)</p>
+            </div>
+            <span class="font-mono text-xs text-muted-light dark:text-muted-dark">2025 – 2026</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="bg-surface-light dark:bg-surface-dark reveal">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
+        <div class="max-w-2xl">
+          <p class="font-mono text-[11px] uppercase tracking-widest text-muted-light dark:text-muted-dark mb-3">Connect</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-normal tracking-tight text-ink-light dark:text-ink-dark mb-4">
+            Let&rsquo;s build resilient, automated operations.
+          </h2>
+          <p class="text-sm sm:text-base text-muted-light dark:text-muted-dark leading-relaxed mb-8">
+            Open to conversations with hiring managers and teams across <span class="text-ink-light dark:text-ink-dark">IAM/PAM, GRC, DORA, Technology Risk, and AI Security &amp; Governance</span>, as well as SME founders exploring practical compliance automation.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="mailto:mulualemdarimo76@gmail.com"
+               class="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-ink-light text-white dark:bg-ink-dark dark:text-ink-light hover:opacity-90 text-sm font-medium transition-opacity">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              mulualemdarimo76@gmail.com
+            </a>
+
+            <button type="button" data-copy-email
+                    class="inline-flex items-center gap-2 px-5 py-2.5 rounded-md border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark hover:border-neutral-400 dark:hover:border-neutral-600 text-sm font-medium text-ink-light dark:text-ink-dark transition-colors">
+              <svg class="w-4 h-4 text-muted-light dark:text-muted-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              Copy Email
+            </button>
+
+            <a href="https://www.linkedin.com/in/mulualem-darimo-2025621ba/" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-md border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark hover:border-neutral-400 dark:hover:border-neutral-600 text-sm font-medium text-ink-light dark:text-ink-dark transition-colors">
+              LinkedIn &nearr;
+            </a>
+
+            <a href="https://github.com/Muller-bit" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-md border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark hover:border-neutral-400 dark:hover:border-neutral-600 text-sm font-medium text-ink-light dark:text-ink-dark transition-colors">
+              GitHub &nearr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-hairline-light dark:border-hairline-dark">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs font-mono text-muted-light dark:text-muted-dark">
+      <span>&copy; 2026 Mulualem Darimo</span>
+      <span>Poland</span>
+    </div>
+  </footer>
+
+  <div id="caseModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"
+       class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/50 backdrop-blur-sm opacity-0">
+    <div id="caseModalPanel"
+         class="w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-lg bg-surface-light dark:bg-surface-dark border border-hairline-light dark:border-hairline-dark p-6 sm:p-8 opacity-0 scale-95">
+      <div class="flex items-start justify-between gap-4 pb-5 border-b border-hairline-light dark:border-hairline-dark">
+        <div>
+          <span id="modalCategory" class="font-mono text-[11px] uppercase tracking-wider text-muted-light dark:text-muted-dark"></span>
+          <h3 id="modalTitle" class="font-serif text-2xl sm:text-3xl font-normal text-ink-light dark:text-ink-dark mt-1"></h3>
+        </div>
+        <button id="closeModalBtn" type="button" aria-label="Close case study"
+                class="w-8 h-8 rounded-md border border-hairline-light dark:border-hairline-dark text-muted-light dark:text-muted-dark hover:text-ink-light dark:hover:text-ink-dark flex items-center justify-center shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="py-6 space-y-6 text-sm leading-relaxed">
+        <div>
+          <h4 class="font-mono text-[11px] uppercase tracking-wider text-muted-light dark:text-muted-dark mb-1.5">Problem</h4>
+          <p id="modalProblem" class="text-ink-light dark:text-ink-dark"></p>
+        </div>
+
+        <div>
+          <h4 class="font-mono text-[11px] uppercase tracking-wider text-muted-light dark:text-muted-dark mb-1.5">Approach &amp; Controls</h4>
+          <p id="modalApproach" class="text-muted-light dark:text-muted-dark"></p>
+        </div>
+
+        <div>
+          <h4 class="font-mono text-[11px] uppercase tracking-wider text-muted-light dark:text-muted-dark mb-1.5">Outcome</h4>
+          <p id="modalOutcome" class="text-ink-light dark:text-ink-dark font-medium"></p>
+        </div>
+
+        <div class="pt-4 border-t border-hairline-light dark:border-hairline-dark">
+          <h4 class="font-mono text-[11px] uppercase tracking-wider text-muted-light dark:text-muted-dark mb-2">Technical Stack &amp; Frameworks</h4>
+          <div id="modalTags" class="flex flex-wrap gap-1.5"></div>
+        </div>
       </div>
     </div>
-    <div class="at rv">
-      <p>Operations professional with 4+ years in back-office operations, transaction processing, and financial workflow management — transitioning into Security GRC and risk analysis. My day-to-day centers on the disciplines GRC roles run on: defect resolution, root-cause analysis, incident escalation, internal controls, and audit-ready documentation.</p>
-      <p>I hold a BSc in Computer Science, am completing an MSc in Economics &amp; Finance, and have completed foundational training in Web3 security through Cyfrin Updraft and Harvard's CS50 Cybersecurity. Currently pursuing CompTIA Security+ and Microsoft SC-900.</p>
-    </div>
   </div>
-</section>
 
-<section id="expertise">
-  <div class="sec-slash"></div>
-  <div class="rv"><p class="slbl">Strengths</p><h2 class="stit">What I <span>Bring to a Team</span></h2><div class="sdiv"></div></div>
-  <div class="egrid">
-    <div class="ec rv"><div class="ei">📋</div><h3>Operations &amp; Incident Handling</h3><p>Four years managing transaction processing, defect resolution, and incident escalation in zero-error-tolerance environments — the daily muscle that GRC and risk-analyst roles run on.</p></div>
-    <div class="ec rv"><div class="ei">🔍</div><h3>Root-Cause Analysis</h3><p>First point of contact for complex operational defects — running root-cause investigations, implementing corrective controls, and producing post-incident documentation across multiple teams and systems.</p></div>
-    <div class="ec rv"><div class="ei">📄</div><h3>Process Documentation &amp; Internal Controls</h3><p>Author of BRDs, SOPs, and process maps that support audit readiness, internal control standards, and operational accountability — the documentation discipline GRC roles rely on.</p></div>
-    <div class="ec rv"><div class="ei">🎓</div><h3>Computer Science Foundations</h3><p>BSc in Computer Science providing the technical literacy to talk to engineers, read documentation, and understand the systems behind the controls I'm asked to enforce.</p></div>
-    <div class="ec rv"><div class="ei">💹</div><h3>Financial &amp; Economic Literacy</h3><p>MSc in Economics &amp; Finance in progress — econometrics, financial market analysis, macroeconomics, international commercial law — relevant to fraud analysis, AML-adjacent work, and financial-risk operations.</p></div>
-    <div class="ec rv"><div class="ei">⛓️</div><h3>Web3 &amp; Blockchain Foundations</h3><p>Completed Cyfrin Updraft's Smart Contract Engineer &amp; Security Researcher track — Solidity, Blockchain Basics, Wallet Security, and Zero-Knowledge Proofs — building foundational vocabulary for Web3-adjacent security and risk work.</p></div>
-  </div>
-</section>
+  <script>
+    const caseStudies = [
+      {
+        id: 'ai-governance-framework',
+        category: 'AI Security & Governance',
+        meta: 'Governance Blueprint · 2026',
+        title: 'AI Security & Governance Control Framework',
+        summary: 'EU AI Act & NIST AI RMF readiness blueprint featuring model risk mapping, data boundary rules, and human-in-the-loop oversight.',
+        problem: 'Organizations deploying LLM and agentic workflows often lack structured visibility into model risk tiers, training/prompt data exposure, hallucination liability, and accountability under the EU AI Act.',
+        approach: 'Built a practical governance matrix mapping AI use cases against EU AI Act risk categories and NIST AI RMF functions (Govern, Map, Measure, Manage). Defined prompt/data hygiene controls, vendor risk checklists, audit logging standards, and mandatory human-in-the-loop review gates.',
+        outcome: 'Produced a clear, executive-ready governance baseline that enables safe, auditable AI adoption without stalling operational velocity.',
+        tags: ['EU AI Act', 'NIST AI RMF', 'Model Risk', 'Human-in-the-Loop', 'AI Governance']
+      },
+      {
+        id: 'gdpr-matrix',
+        category: 'GRC & DORA',
+        meta: 'Regulated Cross-Border Operations · 2024–2026',
+        title: 'Cross-Border GDPR & Compliance Control Matrix',
+        summary: 'Multi-jurisdiction data governance and audit-ready documentation controls built during Regulated Cross-Border Operations.',
+        problem: 'Managing cross-border recruitment pipelines across non-EU source countries and European employers exposed operations to fragmented personal data handling, inconsistent immigration records, and elevated GDPR compliance risk.',
+        approach: 'Designed a centralized GDPR control matrix mapping candidate data flows, retention schedules, vendor DPAs, and role-based folder access. Standardized pre-submission compliance checklists and created audit-ready documentation trails for every account.',
+        outcome: 'Reduced compliance errors and document rework across multi-stage onboarding, maintaining consistent audit readiness across regulated EU workflows.',
+        tags: ['GDPR', 'ISO 27001 Controls', 'Vendor Risk', 'Data Governance', 'Audit Trails']
+      },
+      {
+        id: 'pam-sod',
+        category: 'IAM / PAM',
+        meta: 'Reference Architecture · 2025',
+        title: 'Privileged Access Governance & SoD Blueprint',
+        summary: 'RBAC, least privilege, access review cadence, and audit-ready logging blueprint aligned with ISO 27001 & DORA.',
+        problem: 'Growing organizations frequently accumulate standing privileged accounts and overlapping permissions, creating Segregation of Duties (SoD) conflicts and failing DORA / ISO 27001 access governance audits.',
+        approach: 'Architected a role-based access control (RBAC) baseline separating administrative, operational, and audit duties. Defined just-in-time (JIT) privileged elevation workflows, quarterly access recertification cadences, and centralized immutable logging requirements.',
+        outcome: 'Delivered a reusable access-governance blueprint that reduces standing admin exposure and maps directly to ISO 27001 Annex A and DORA ICT access-control expectations.',
+        tags: ['IAM / PAM', 'RBAC', 'Least Privilege', 'SoD', 'ISO 27001', 'DORA']
+      },
+      {
+        id: 'ai-screening',
+        category: 'AI Security & Governance',
+        meta: 'Automation Workflow · 2026',
+        title: 'Automated Compliance & Screening Workflow',
+        summary: 'Python/AI-assisted pipeline cutting manual vetting and document-check bottlenecks with built-in privacy guardrails.',
+        problem: 'Compliance and operations teams spend excessive time on repetitive document verification, cross-checking, and manual status tracking—creating bottlenecks and inconsistent quality.',
+        approach: 'Prototyped a Python and AI-assisted screening pipeline incorporating structured rule validation, automated PII redaction, traceable exception logs, and human sign-off for high-impact decisions.',
+        outcome: 'Demonstrated how regulated teams can eliminate manual vetting bottlenecks while keeping strict privacy, auditability, and accountability controls in place.',
+        tags: ['Python', 'AI Workflows', 'GDPR Redaction', 'Audit Logging', 'Automation']
+      }
+    ];
 
-<section id="experience">
-  <div class="sec-slash"></div>
-  <div class="rv"><p class="slbl">Work History</p><h2 class="stit">Professional <span>Experience</span></h2><div class="sdiv"></div></div>
-  <div class="tl">
-    <div class="ti rv">
-      <div class="tdot"></div>
-      <div class="trole">Project Manager / Operations Specialist</div>
-      <div class="tco">Max Global Sp. z o.o. · Full-time</div>
-      <div class="tmeta"><span>Dec 2022 – Present</span><span>Poznań, Poland</span></div>
-      <div class="tcard">
-        <ul>
-          <li>Manage end-to-end processing of client instructions and operational transactions in a high-volume, zero-error-tolerance environment, ensuring accuracy, deadline adherence, and process compliance.</li>
-          <li>Lead defect resolution and incident management as first point of contact — conducting root-cause analysis, implementing corrective actions, and escalating complex cases to senior teams.</li>
-          <li>Process daily operational workflows including payment verification, transaction reconciliations, and client instruction validation across multiple systems.</li>
-          <li>Coordinate with internal stakeholders, external vendors, and global teams to ensure seamless processing and timely resolution of operational issues.</li>
-          <li>Monitor operational risk and identify potential defects before processing, implementing controls to prevent recurrence and strengthen process resilience.</li>
-          <li>Produce comprehensive documentation — BRDs, process maps, and SOPs — supporting process clarity, audit readiness, and internal control standards.</li>
-        </ul>
-        <div class="ttgs"><span class="pill pg">Operations Management</span><span class="pill pb">Incident Handling</span><span class="pill pg">Root-Cause Analysis</span><span class="pill pb">Jira</span><span class="pill pg">Process Documentation</span></div>
-      </div>
-    </div>
-    <div class="ti rv">
-      <div class="tdot"></div>
-      <div class="trole">Junior Project Manager</div>
-      <div class="tco">Marken Premium Coffee Ltd · Full-time</div>
-      <div class="tmeta"><span>Feb 2020 – Jan 2021</span><span>Addis Ababa, Ethiopia</span></div>
-      <div class="tcard">
-        <ul>
-          <li>Oversaw daily financial operations including payment processing, cash reconciliations, and transaction verification in a high-responsibility environment.</li>
-          <li>Managed operational workflows and deadline-driven processes, ensuring accuracy and adherence to internal financial controls.</li>
-          <li>Served as first escalation point for operational issues, coordinating resolution with stakeholders and implementing preventive measures.</li>
-          <li>Implemented process improvements to reduce operational risk, improve efficiency, and strengthen internal controls.</li>
-          <li>Coordinated with suppliers, clients, and internal teams to ensure smooth operational execution.</li>
-        </ul>
-        <div class="ttgs"><span class="pill pg">Financial Operations</span><span class="pill pb">Reconciliation</span><span class="pill pg">Process Improvement</span><span class="pill pb">Stakeholder Coordination</span></div>
-      </div>
-    </div>
-  </div>
-</section>
+    const caseGrid = document.getElementById('caseGrid');
+    const filterBtns = document.querySelectorAll('.filter-btn');
 
-<section id="education">
-  <div class="sec-slash"></div>
-  <div class="rv"><p class="slbl">Academic Background</p><h2 class="stit">Education &amp; <span>Training</span></h2><div class="sdiv"></div></div>
-  <div class="edg">
-    <div class="edc rv"><span class="ebg eba">IN PROGRESS</span><h3>Master's — Economics &amp; Finance</h3><div class="esc">Uniwersytet Przyrodniczy w Poznaniu</div><div class="epr">Sep 2025 – Expected Dec 2026</div><div class="edd">Econometrics, Financial Market Analysis, Global Markets, International Economics, Macroeconomics, International Commercial Law.</div></div>
-    <div class="edc rv"><span class="ebg ebb">COMPLETED</span><h3>Bachelor's — Computer Science</h3><div class="esc">Uniwersytet WSB Merito Poznań</div><div class="epr">2019 – 2022</div><div class="edd">Core Computer Science foundation — programming, systems, networks — providing the technical literacy underpinning the move into cybersecurity and GRC.</div></div>
-    <div class="edc rv"><span class="ebg ebb">COMPLETED</span><h3>Smart Contract Engineer &amp; Security Researcher Track</h3><div class="esc">Cyfrin Updraft</div><div class="epr">Sep 2025 – Jan 2026</div><div class="edd">Foundational training in Solidity, blockchain basics, Web3 wallet security, and zero-knowledge proofs — vocabulary and concepts for Web3-adjacent security work.</div></div>
-    <div class="edc rv"><span class="ebg ebb">COMPLETED</span><h3>CS50 Cybersecurity</h3><div class="esc">Harvard Online</div><div class="epr">Issued March 2026</div><div class="edd">Harvard's introductory cybersecurity curriculum covering security principles, basic cryptography, network security, and modern threat landscapes.</div></div>
-  </div>
-</section>
+    function renderCaseStudies(filter) {
+      const items = filter === 'all' ? caseStudies : caseStudies.filter(c => c.category === filter);
+      caseGrid.innerHTML = items.map(item => `
+        <article class="group p-6 rounded-lg border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark hover:border-neutral-400 dark:hover:border-neutral-600 transition-colors flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded border border-hairline-light dark:border-hairline-dark text-ink-light dark:text-ink-dark bg-canvas-light dark:bg-canvas-dark">
+                ${item.category}
+              </span>
+              <span class="font-mono text-[11px] text-muted-light dark:text-muted-dark">
+                ${item.meta}
+              </span>
+            </div>
+            <h3 class="font-serif text-xl font-normal text-ink-light dark:text-ink-dark leading-snug mb-2">
+              ${item.title}
+            </h3>
+            <p class="text-sm text-muted-light dark:text-muted-dark leading-relaxed mb-5">
+              ${item.summary}
+            </p>
+          </div>
+          <div class="flex items-center justify-between pt-4 border-t border-hairline-light dark:border-hairline-dark">
+            <span class="font-mono text-[11px] text-muted-light dark:text-muted-dark truncate pr-2">
+              ${item.tags.slice(0, 2).join(' · ')}
+            </span>
+            <button type="button" data-open-modal="${item.id}"
+                    class="shrink-0 text-xs font-medium text-ink-light dark:text-ink-dark group-hover:underline underline-offset-4">
+              Read Brief &rarr;
+            </button>
+          </div>
+        </article>
+      `).join('');
 
-<section id="certifications">
-  <div class="sec-slash"></div>
-  <div class="rv"><p class="slbl">Credentials</p><h2 class="stit">Certifications</h2><div class="sdiv"></div></div>
-  <div class="cg">
-    <div class="cc cwip rv"><div class="ci" style="color:var(--gold)">Pursuing · In Progress</div><div class="cn">CompTIA Security+ (SY0-701)</div><div class="cd" style="color:var(--gold2)">Formalizing security credentials</div></div>
-    <div class="cc cwip rv"><div class="ci" style="color:var(--gold)">Pursuing · In Progress</div><div class="cn">Microsoft SC-900: Security, Compliance &amp; Identity Fundamentals</div><div class="cd" style="color:var(--gold2)">Microsoft · Started May 2026</div></div>
-    <div class="cc rv"><div class="ci">Harvard Online</div><div class="cn">CS50 Cybersecurity</div><div class="cd">Issued March 2026</div></div>
-    <div class="cc rv"><div class="ci">Cyfrin Updraft</div><div class="cn">Advanced Web3 Wallet Security</div><div class="cd">Issued December 2025</div><div class="cid">ID: JHWQ2ZEL9DXW</div></div>
-    <div class="cc rv"><div class="ci">Cyfrin Updraft</div><div class="cn">Fundamentals of Zero-Knowledge Proofs (ZKPs)</div><div class="cd">Issued November 2025</div><div class="cid">ID: QWCLEUPNDH62</div></div>
-    <div class="cc rv"><div class="ci">Cyfrin Updraft</div><div class="cn">Blockchain Basics</div><div class="cd">Issued November 2025</div><div class="cid">ID: BBCC-WTYG2WE7QAH4</div></div>
-    <div class="cc rv"><div class="ci">Cyfrin Updraft</div><div class="cn">Web3 Wallet Security Basics</div><div class="cd">Issued November 2025</div><div class="cid">ID: 7PRE6H0ZJIOC</div></div>
-    <div class="cc rv"><div class="ci">Cyfrin Updraft</div><div class="cn">Solidity Smart Contract Development</div><div class="cd">Issued May 2025</div><div class="cid">ID: PDA381CKQ533</div></div>
-    <div class="cc rv"><div class="ci">Cisco Networking Academy</div><div class="cn">Introduction to Cybersecurity</div><div class="cd">Issued October 2020</div></div>
-  </div>
-</section>
+      caseGrid.querySelectorAll('[data-open-modal]').forEach(btn => {
+        btn.addEventListener('click', () => openModal(btn.getAttribute('data-open-modal')));
+      });
+    }
 
-<section id="contact">
-  <div class="cwrap rv">
-    <p class="slbl" style="text-align:center">Get In Touch</p>
-    <h2 class="stit" style="text-align:center">Let's <span>Connect</span></h2>
-    <div class="sdiv" style="margin:1rem auto 2rem"></div>
-    <p>Whether you're a recruiter or a hiring manager — I'd love to hear from you.</p>
-    <div class="ccards">
-      <a href="https://www.linkedin.com/in/mulualem-darimo-2025621ba/" class="colk col1" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg><span>LinkedIn</span></a>
-      <a href="mailto:mulualemdarimo76@gmail.com" class="colk col2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span>Email Me</span></a>
-      <a href="https://github.com/Muller-bit" target="_blank" rel="noopener" class="colk col3"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg><span>GitHub</span></a>
-    </div>
-    <div class="cloc"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Poznań, Poland · Open to Remote &amp; Hybrid</div>
-  </div>
-</section>
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+        filterBtns.forEach(b => {
+          b.className = 'filter-btn px-3 py-1.5 rounded-full text-xs font-medium border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark text-muted-light dark:text-muted-dark hover:text-ink-light dark:hover:text-ink-dark transition-colors';
+        });
+        btn.className = 'filter-btn px-3 py-1.5 rounded-full text-xs font-medium border border-ink-light bg-ink-light text-white dark:border-ink-dark dark:bg-ink-dark dark:text-ink-light transition-colors';
+        renderCaseStudies(filter);
+      });
+    });
 
-<footer>
-  <p class="ft">© 2026 <span>Mulualem Darimo</span> · Operations Specialist transitioning into Security GRC · Poznań, Poland</p>
-  <a href="#hero" class="ftop"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg>Back to top</a>
-</footer>
-<div class="banner-bar"></div>
+    const modal = document.getElementById('caseModal');
+    const modalPanel = document.getElementById('caseModalPanel');
+    const closeModalBtn = document.getElementById('closeModalBtn');
 
-<script>
-function tmob(){const m=document.getElementById('mnav');m.style.display=m.style.display==='block'?'none':'block';}
+    function openModal(id) {
+      const item = caseStudies.find(c => c.id === id);
+      if (!item) return;
 
-(function(){
-  const cv=document.getElementById('hcv'),ctx=cv.getContext('2d');
-  let W,H,pts=[];
-  const mouse={x:-999,y:-999};
-  function rsz(){
-    W=cv.width=window.innerWidth;H=cv.height=window.innerHeight;pts=[];
-    const n=Math.min(Math.floor(W*H/12000),130);
-    for(let i=0;i<n;i++) pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28,r:Math.random()*1.8+.5});
-  }
-  rsz();window.addEventListener('resize',rsz);
-  window.addEventListener('mousemove',e=>{mouse.x=e.clientX;mouse.y=e.clientY;});
+      document.getElementById('modalCategory').textContent = `${item.category} · ${item.meta}`;
+      document.getElementById('modalTitle').textContent = item.title;
+      document.getElementById('modalProblem').textContent = item.problem;
+      document.getElementById('modalApproach').textContent = item.approach;
+      document.getElementById('modalOutcome').textContent = item.outcome;
+      document.getElementById('modalTags').innerHTML = item.tags.map(tag => `
+        <span class="font-mono text-[11px] px-2.5 py-1 rounded border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark text-muted-light dark:text-muted-dark">
+          ${tag}
+        </span>
+      `).join('');
 
-  function draw(t){
-    ctx.clearRect(0,0,W,H);
-    const g=ctx.createLinearGradient(0,0,W,H);
-    g.addColorStop(0,'#060d18');g.addColorStop(.5,'#0b1628');g.addColorStop(1,'#070f1d');
-    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-    for(let x=0;x<W;x+=32)for(let y=0;y<H;y+=32){ctx.beginPath();ctx.arc(x,y,.55,0,Math.PI*2);ctx.fillStyle='rgba(55,95,155,.08)';ctx.fill();}
-    ctx.save();
-    ctx.beginPath();ctx.moveTo(W*.28,0);ctx.lineTo(W*.315,0);ctx.lineTo(W*.255,H);ctx.lineTo(W*.22,H);ctx.closePath();
-    const sg=ctx.createLinearGradient(W*.3,0,W*.24,H);
-    sg.addColorStop(0,'rgba(212,168,67,.08)');sg.addColorStop(.5,'rgba(212,168,67,.18)');sg.addColorStop(1,'rgba(212,168,67,.05)');
-    ctx.fillStyle=sg;ctx.fill();ctx.restore();
-    for(const p of pts){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;}
-    for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<115){ctx.strokeStyle=`rgba(77,184,232,${(1-d/115)*.13})`;ctx.lineWidth=.5;ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);ctx.stroke();}}
-    for(const p of pts){const dx=p.x-mouse.x,dy=p.y-mouse.y,d=Math.sqrt(dx*dx+dy*dy);if(d<160){ctx.strokeStyle=`rgba(212,168,67,${(1-d/160)*.22})`;ctx.lineWidth=.6;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(mouse.x,mouse.y);ctx.stroke();}}
-    for(const p of pts){const pu=.5+.5*Math.sin(t*.0012+p.x*.034);ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(77,184,232,${.22+.28*pu})`;ctx.fill();}
-    requestAnimationFrame(draw);
-  }
-  requestAnimationFrame(draw);
-})();
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
 
-const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on');});},{threshold:.1});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-document.querySelectorAll('.egrid,.edg,.cg').forEach(g=>{[...g.children].forEach((c,i)=>c.style.transitionDelay=`${i*.07}s`);});
+      requestAnimationFrame(() => {
+        modal.classList.remove('opacity-0');
+        modalPanel.classList.remove('opacity-0', 'scale-95');
+        closeModalBtn.focus();
+      });
+    }
 
-const secs=document.querySelectorAll('section[id]'),nls=document.querySelectorAll('.nav-links a');
-window.addEventListener('scroll',()=>{
-  let cur='';secs.forEach(s=>{if(window.scrollY>=s.offsetTop-100)cur=s.id;});
-  nls.forEach(a=>{const isActive=a.getAttribute('href')==='#'+cur;a.classList.toggle('active',isActive);});
-},{passive:true});
-</script>
+    function closeModal() {
+      modal.classList.add('opacity-0');
+      modalPanel.classList.add('opacity-0', 'scale-95');
+      setTimeout(() => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }, 200);
+    }
+
+    closeModalBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+    });
+
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+    });
+
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    mobileMenu.querySelectorAll('a, button').forEach(el => {
+      el.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    const EMAIL = 'mulualemdarimo76@gmail.com';
+    const toast = document.getElementById('toast');
+    const toastText = document.getElementById('toastText');
+    let toastTimer;
+
+    function showToast(message) {
+      toastText.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+      }, 2200);
+    }
+
+    document.querySelectorAll('[data-copy-email]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = EMAIL;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          document.execCommand('copy');
+          showToast('Copied ' + EMAIL);
+        } catch (err) {
+          showToast(EMAIL);
+        } finally {
+          document.body.removeChild(tempInput);
+        }
+      });
+    });
+
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    const spyObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          navLinks.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+          });
+        }
+      });
+    }, { rootMargin: '-35% 0px -55% 0px' });
+
+    sections.forEach(section => spyObserver.observe(section));
+
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    renderCaseStudies('all');
+  </script>
 </body>
 </html>
